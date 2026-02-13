@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Valentine ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@300;400;600&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* ... (All your existing styles are perfect and remain unchanged) ... */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #ffafcc, #ff8fab, #ff6b9d);
+            color: #5a0035;
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff007f" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Cute Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: -1;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(5deg); }
+            66% { transform: translateY(10px) rotate(-5deg); }
+        }
+        
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 5rem;
+            color: #ff007f;
+            text-shadow: 3px 3px 0 #ffb8d9, 6px 6px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+            transform: rotate(-2deg);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: rotate(-2deg) scale(1); }
+            50% { transform: rotate(-2deg) scale(1.02); }
+        }
+        
+        .subtitle {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #8a0035;
+            background: rgba(255, 255, 255, 0.7);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: rotate(1deg);
+        }
+        
+        /* Photo Gallery */
+        .photo-section {
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ff007f;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(255, 0, 127, 0.2);
+        }
+        
+        .section-title::before, .section-title::after {
+            content: "✨";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+        
+        .section-title::before {
+            left: -40px;
+        }
+        
+        .section-title::after {
+            right: -40px;
+        }
+        
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .photo-frame {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border: 8px solid white;
+        }
+        
+        .photo-frame:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff007f, #ff6b9d, #ffb8d9, #ff6b9d, #ff007f);
+            background-size: 400% 400%;
+            border-radius: 25px;
+            z-index: -1;
+            animation: shimmer 3s ease infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .photo-frame::after {
+            content: "❤️";
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 30px;
+            z-index: 2;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .photo {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s;
+        }
+        
+        .photo-frame:hover .photo {
+            transform: scale(1.1);
+        }
+        
+        .photo-caption {
+            padding: 20px;
+            text-align: center;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #5a0035;
+            background-color: rgba(255, 255, 255, 0.95);
+            position: relative;
+        }
+        
+        .photo-caption::before {
+            content: "💖";
+            margin-right: 10px;
+        }
+        
+        /* Messages Section */
+        .messages-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .messages-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, #ff007f, #ff6b9d, #ffb8d9, #ff6b9d, #ff007f);
+            background-size: 400% 400%;
+            animation: shimmer 3s ease infinite;
+        }
+        
+        .message-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .message {
+            background: linear-gradient(135deg, #fff0f7, #ffe4f0);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            border: 3px dashed #ff8fab;
+            position: relative;
+        }
+        
+        .message:hover {
+            transform: translateY(-8px) rotate(0.5deg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .message h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #ff007f;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .message h3::before {
+            content: "💌";
+            margin-right: 15px;
+            font-size: 2.5rem;
+        }
+        
+        .message p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #5a0035;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .message p::before {
+            content: "🌸";
+            position: absolute;
+            left: -5px;
+            top: 0;
+        }
+        
+        /* Love Letter Section */
+        .love-letter {
+            background-color: #fff9fc;
+            border-radius: 25px;
+            padding: 50px;
+            margin: 70px 0;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 5px solid #ffb8d9;
+        }
+        
+        .love-letter::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: repeating-linear-gradient(90deg, 
+                #ff007f, #ff007f 20px, 
+                #ffb8d9 20px, #ffb8d9 40px);
+        }
+        
+        .letter-content {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            color: #5a0035;
+            padding: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23ffd6e7" d="M0,0 L100,0 L100,100 L0,100 Z M20,20 L80,20 L80,80 L20,80 Z"/></svg>');
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .letter-content p {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .letter-content p::before {
+            content: "💕";
+            position: absolute;
+            left: 0;
+            top: 5px;
+            font-size: 1.8rem;
+        }
+        
+        .letter-signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff007f;
+            margin-top: 40px;
+            padding-right: 50px;
+            position: relative;
+        }
+        
+        .letter-signature::before {
+            content: "✏️";
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 2.5rem;
+        }
+        
+        /* Cute Animals */
+        .cute-animal {
+            position: fixed;
+            font-size: 60px;
+            z-index: 100;
+            pointer-events: none;
+            animation: bounce 8s infinite ease-in-out;
+            opacity: 0.7;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-15px) rotate(-5deg); }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            color: white;
+            background: linear-gradient(135deg, #ff007f, #ff6b9d);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 0, 127, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: repeating-linear-gradient(90deg, 
+                transparent, transparent 10px, 
+                white 10px, white 20px);
+        }
+        
+        .hearts-footer {
+            font-size: 3rem;
+            letter-spacing: 15px;
+            margin-bottom: 25px;
+            animation: heartBeat 1.5s infinite;
+        }
+        
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Buttons */
+        .surprise-btn {
+            display: block;
+            margin: 50px auto;
+            background: linear-gradient(135deg, #ff007f, #ff6b9d, #ffb8d9);
+            color: white;
+            border: none;
+            padding: 22px 50px;
+            font-size: 1.8rem;
+            font-family: 'Pacifico', cursive;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 30px rgba(255, 0, 127, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .surprise-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+        
+        .surprise-btn:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(255, 0, 127, 0.6);
+            letter-spacing: 2px;
+        }
+        
+        .surprise-btn:hover::before {
+            left: 100%;
+        }
+        
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff007f, #ff6b9d);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .messages-section, .love-letter {
+                padding: 30px;
+            }
+            
+            .message p, .letter-content {
+                font-size: 1.2rem;
+            }
+            
+            .cute-animal {
+                font-size: 40px;
+            }
+        }
+        
+        /* Valentine Animation */
+        .valentine-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 28px;
+            color: #ff007f;
+            opacity: 0;
+            animation: fall 12s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 1;
+                transform: rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Photo Placeholder */
+        .placeholder-img {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(45deg, #ffd6e7, #ffafcc, #ff8fab, #ffafcc, #ffd6e7);
+            background-size: 400% 400%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ff007f;
+            font-size: 1.5rem;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            animation: shimmer 4s ease infinite;
+            position: relative;
+        }
+        
+        .placeholder-img::before {
+            content: "💖";
+            font-size: 5rem;
+            margin-right: 20px;
+        }
+        
+        /* Kiss Counter */
+        .kiss-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff007f;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            border: 3px solid #ffb8d9;
+        }
+        
+        .kiss-counter::before {
+            content: "💋";
+            font-size: 2rem;
+            margin-right: 10px;
+            animation: kissFloat 2s infinite;
+        }
+        
+        @keyframes kissFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Progress Bar */
+        .love-meter {
+            width: 80%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            margin: 30px auto;
+            overflow: hidden;
+            border: 3px solid #ff8fab;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .love-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #ff007f, #ff6b9d, #ffb8d9);
+            border-radius: 12px;
+            transition: width 1s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .love-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shine 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .meter-text {
+            text-align: center;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff007f;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cute Animals -->
+    <div class="cute-animal" style="top: 10%; left: 5%;">🐻</div>
+    <div class="cute-animal" style="top: 15%; right: 8%;">🐰</div>
+    <div class="cute-animal" style="bottom: 20%; left: 3%;">🐱</div>
+    <div class="cute-animal" style="bottom: 25%; right: 5%;">🐶</div>
+    
+    <!-- Valentine Animation (Hearts will be added by JavaScript) -->
+    <div class="valentine-animation" id="hearts-container"></div>
+    
+    <!-- Kiss Counter -->
+    <div class="kiss-counter">
+        <span id="kissCount">0</span> Virtual Kisses Sent!
+    </div>
+    
+    <!-- Music Toggle -->
+    <button class="music-btn" id="musicToggle">
+        <i class="fas fa-music"></i>
+    </button>
+    
+    <div class="container">
+        <header>
+            <!-- Floating hearts -->
+            <div class="floating-hearts" style="top: 5%; left: 10%;">💖</div>
+            <div class="floating-hearts" style="top: 20%; right: 15%; animation-delay: 1s;">💕</div>
+            <div class="floating-hearts" style="bottom: 30%; left: 12%; animation-delay: 2s;">💗</div>
+            <div class="floating-hearts" style="bottom: 15%; right: 18%; animation-delay: 3s;">💓</div>
+            
+            <h1 class="animate__animated animate__pulse">Happy Valentine's Day!</h1>
+            <p class="subtitle">To the most amazing girlfriend in the universe 🌟</p>
+            
+            <!-- Love Meter -->
+            <div class="love-meter">
+                <div class="love-fill" id="loveFill" style="width: 100%"></div>
+            </div>
+            <div class="meter-text">My Love for You: <span id="lovePercent">100%</span></div> <!-- Closed span -->
+        </header>
+        
+        <!-- Photo Gallery Section (Added) -->
+        <section class="photo-section">
+            <h2 class="section-title">Our Beautiful Memories</h2>
+            <div class="photo-gallery">
+                <!-- Photo 1 -->
+                <div class="photo-frame">
+                    <div class="placeholder-img">Your Smile</div>
+                    <div class="photo-caption">My favorite smile! ✨</div>
+                </div>
+                <!-- Photo 2 -->
+                <div class="photo-frame">
+                    <div class="placeholder-img">Our Adventure</div>
+                    <div class="photo-caption">Best day ever!</div>
+                </div>
+                <!-- Photo 3 -->
+                <div class="photo-frame">
+                    <div class="placeholder-img">Cute Selfie</div>
+                    <div class="photo-caption">You + Me = 💕</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Messages Section -->
+        <section class="messages-section">
+            <div class="message-container">
+                <h2 class="section-title">Reasons Why I Love You</h2>
+                <div class="message">
+                    <h3>Your Laugh</h3>
+                    <p>It's the most contagious and beautiful sound in the world. It makes my heart skip a beat every single time.</p>
+                </div>
+                <div class="message">
+                    <h3>Your Kindness</h3>
+                    <p>You have the biggest heart and care so deeply for everyone. You inspire me to be a better person every day.</p>
+                </div>
+                <div class="message">
+                    <h3>Your Quirks</h3>
+                    <p>From the way you sing in the shower to your obsession with cute animal videos. I love every single unique thing about you.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Love Letter Section -->
+        <section class="love-letter">
+            <h2 class="section-title">A Little Note for You</h2>
+            <div class="letter-content">
+                <p>My Dearest Love,</p>
+                <p>Every day with you feels like a Valentine's Day. You fill my world with so much joy, laughter, and love. I can't imagine my life without you in it. Thank you for being you.</p>
+                <p>I love you more than all the stars in the sky and all the hearts on this page.</p>
+                <p>Forever yours,</p>
+                <div class="letter-signature">Your Valentine</div>
+            </div>
+        </section>
+        
+        <!-- Surprise Button -->
+        <button class="surprise-btn" id="surpriseBtn">Click for a Surprise! 🎁</button>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="hearts-footer">❤️ 🧡 💛 💚 💙 💜</div>
+            <p>Made with 100% pure love, just for you.</p>
+            <p>Happy Valentine's Day, my love! 💝</p>
+        </footer>
+    </div>
+    
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // 1. Falling Hearts Animation
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            if (!container) return;
+            
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🤍', '💖', '💗', '💓'][Math.floor(Math.random() * 10)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 8) + 's'; // Between 8 and 13 seconds
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px'; // Between 20px and 40px
+            heart.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            container.appendChild(heart);
+            
+            // Remove heart after animation ends
+            setTimeout(() => {
+                heart.remove();
+            }, 13000);
+        }
+        
+        // Create hearts every 500ms
+        setInterval(createHeart, 500);
+
+        // 2. Kiss Counter (Increment on Click)
+        let kissCount = 0;
+        const kissSpan = document.getElementById('kissCount');
+        
+        document.addEventListener('click', function() {
+            kissCount++;
+            if (kissSpan) {
+                kissSpan.textContent = kissCount;
+            }
+        });
+
+        // 3. Surprise Button
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        surpriseBtn.addEventListener('click', function() {
+            // Create a burst of hearts
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '💝';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '50%'; // Start from middle
+                    heart.style.animation = 'none'; // Disable default fall
+                    heart.style.fontSize = '50px';
+                    heart.style.opacity = '1';
+                    heart.style.transition = 'all 1s ease-out';
+                    heart.style.position = 'fixed';
+                    heart.style.zIndex = '10000';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Animate them randomly
+                    setTimeout(() => {
+                        heart.style.transform = `translate(${Math.random() * 200 - 100}px, ${Math.random() * -200 - 50}px)`;
+                        heart.style.opacity = '0';
+                    }, 50);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 1000);
+                }, i * 100);
+            }
+            alert('💖 YOU ARE MY BIGGEST SURPRISE! 💖');
+        });
+
+        // 4. Music Button Toggle (Conceptual - no actual audio)
+        const musicBtn = document.getElementById('musicToggle');
+        let musicOn = false;
+        musicBtn.addEventListener('click', function() {
+            musicOn = !musicOn;
+            const icon = musicBtn.querySelector('i');
+            if (musicOn) {
+                icon.classList.remove('fa-music');
+                icon.classList.add('fa-volume-high');
+                musicBtn.style.backgroundColor = '#ff6b9d';
+                // In a real scenario, you'd play audio here
+            } else {
+                icon.classList.remove('fa-volume-high');
+                icon.classList.add('fa-music');
+                musicBtn.style.backgroundColor = ''; // revert to default
+            }
+        });
+
+        // 5. Update Love Percent (just for fun, it's always 100%)
+        const lovePercentSpan = document.getElementById('lovePercent');
+        // You could animate this, but we'll keep it at 100%
+        if (lovePercentSpan) {
+            lovePercentSpan.textContent = '100%';
+        }
+    </script>
+</body>
+</html>
